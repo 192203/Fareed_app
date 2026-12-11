@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06152B">
+<meta name="description" content="Fareed-office - نظام ذكي لإدارة مكاتب المحاماة والقضايا والعملاء والجلسات والمستندات.">
+<title>Fareed-office | نظامك القانوني الذكي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#06152B;
+  --bg-deep:#030B18;
+  --navy:#0A2040;
+  --panel:#0D2749;
+  --blue:#1769D2;
+  --blue-light:#348CFF;
+  --cyan:#25B8E8;
+  --silver:#DCE8F5;
+  --white:#F6F9FF;
+  --muted:#A9BEDB;
+  --line:rgba(165,200,240,.14);
+  --radius:22px;
+  --transition:.3s ease;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  font-family:"Cairo",Tahoma,Arial,sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 85% 5%,rgba(23,105,210,.2),transparent 35%),
+    radial-gradient(ellipse at 5% 45%,rgba(37,184,232,.1),transparent 35%),
+    linear-gradient(145deg,#030B18,#071A33 55%,#030B18);
+  line-height:1.85;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+section{scroll-margin-top:90px}
+.blue{color:var(--cyan)}
+
+/* HEADER */
+header{
+  height:80px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(3,11,24,.86);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(20px);
+}
+nav{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:900;
+}
+.brand-mark{
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#fff;
+  font-size:25px;
+  background:linear-gradient(145deg,#2586F3,#0D4C9E);
+  box-shadow:0 0 25px rgba(37,140,255,.3);
+}
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:29px;
+  color:var(--muted);
+  font-size:14px;
+}
+.navlinks a{transition:var(--transition)}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta{
+  padding:9px 19px;
+  border:1px solid rgba(37,184,232,.45);
+  border-radius:12px;
+  color:#BDEEFF;
+  font-size:13px;
+  font-weight:800;
+  transition:var(--transition);
+}
+.nav-cta:hover{
+  background:rgba(37,184,232,.1);
+  box-shadow:0 0 22px rgba(37,184,232,.12);
+}
+
+/* BUTTONS */
+.btn{
+  min-height:55px;
+  padding:12px 25px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:900;
+  transition:var(--transition);
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{
+  color:white;
+  background:linear-gradient(120deg,#2589F4,#1457B5);
+  border:1px solid rgba(117,184,255,.4);
+  box-shadow:0 12px 35px rgba(23,105,210,.3);
+}
+.btn-primary:hover{
+  box-shadow:0 15px 40px rgba(37,137,244,.45);
+}
+.btn-secondary{
+  color:var(--silver);
+  border:1px solid rgba(175,205,240,.25);
+  background:rgba(255,255,255,.035);
+}
+.btn-secondary:hover{
+  border-color:var(--cyan);
+  background:rgba(37,184,232,.06);
+}
+
+/* HERO */
+.hero{
+  min-height:690px;
+  padding:85px 0 75px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:55px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 16px;
+  border:1px solid rgba(37,184,232,.28);
+  background:rgba(37,184,232,.07);
+  border-radius:40px;
+  color:#BDEEFF;
+  font-size:13px;
+  font-weight:700;
+}
+.eyebrow i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 14px var(--cyan);
+}
+h1{
+  font-size:clamp(39px,5.2vw,64px);
+  line-height:1.32;
+  letter-spacing:-1.5px;
+  margin:24px 0 19px;
+  font-weight:900;
+}
+h1 span{
+  background:linear-gradient(90deg,#7CDFFF,#348CFF,#DCE8F5);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-desc{
+  color:var(--muted);
+  font-size:16px;
+  line-height:2.1;
+  max-width:570px;
+  margin:0 0 30px;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:19px;
+  margin-top:22px;
+  color:#9DB3D0;
+  font-size:12px;
+}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-meta b{color:var(--cyan)}
+
+/* PHONE PREVIEW */
+.preview{
+  position:relative;
+  min-height:540px;
+  display:grid;
+  place-items:center;
+}
+.preview-glow{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#1769D2;
+  filter:blur(115px);
+  opacity:.3;
+}
+.orbit{
+  position:absolute;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  border:1px solid rgba(37,184,232,.13);
+}
+.orbit:before,.orbit:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(37,184,232,.08);
+  border-radius:50%;
+}
+.orbit:before{inset:25px}
+.orbit:after{inset:55px}
+.phone{
+  position:relative;
+  z-index:2;
+  width:265px;
+  height:510px;
+  padding:17px 14px;
+  border:7px solid #253D5B;
+  border-radius:39px;
+  background:linear-gradient(155deg,#0D2442,#061326);
+  box-shadow:
+    0 35px 90px #0009,
+    inset 0 0 0 1px #5A7698;
+  transform:rotate(-4deg);
+  animation:phoneFloat 5s ease-in-out infinite;
+}
+@keyframes phoneFloat{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-12px) rotate(-3deg)}
+}
+.notch{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:88px;
+  height:17px;
+  border-radius:0 0 13px 13px;
+  background:#253D5B;
+}
+.phone-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:19px 0 22px;
+  font-size:11px;
+  color:#C4D4E9;
+}
+.phone-logo{
+  color:#65CFFF;
+  font-size:16px;
+  font-weight:900;
+}
+.phone-welcome{font-size:18px;font-weight:900}
+.phone-sub{font-size:10px;color:#91A9C8}
+.phone-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin:18px 0;
+}
+.phone-stat{
+  padding:12px;
+  border:1px solid rgba(140,185,240,.14);
+  border-radius:13px;
+  background:linear-gradient(145deg,#173A63,#0B203B);
+}
+.phone-stat strong{
+  display:block;
+  color:#63CFFF;
+  font-size:21px;
+}
+.phone-stat small{font-size:9px;color:#A9BEDB}
+.phone-title{font-size:12px;font-weight:900;margin:17px 0 8px}
+.phone-task{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 10px;
+  margin:7px 0;
+  border:1px solid rgba(140,185,240,.12);
+  border-radius:10px;
+  background:#102B4C;
+  font-size:10px;
+  color:#DCE8F5;
+}
+.phone-task em{font-style:normal;color:#67D7FF}
+.phone-bottom{
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  left:12px;
+  display:flex;
+  justify-content:space-around;
+  padding-top:10px;
+  border-top:1px solid #294665;
+  color:#9BB5D4;
+  font-size:9px;
+}
+.float-card{
+  position:absolute;
+  z-index:3;
+  padding:13px 18px;
+  border:1px solid rgba(37,184,232,.25);
+  border-radius:15px;
+  background:rgba(8,29,55,.93);
+  backdrop-filter:blur(15px);
+  box-shadow:0 18px 40px #0005;
+  font-size:11px;
+  color:#DCE8F5;
+}
+.float-card strong{
+  display:block;
+  color:#72D9FF;
+  font-size:14px;
+}
+.float-one{right:-5px;top:95px}
+.float-two{left:-5px;bottom:70px}
+
+/* TRUST */
+.trust{
+  padding:23px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+}
+.trust-inner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:55px;
+  flex-wrap:wrap;
+  color:#A9BEDB;
+  font-size:13px;
+}
+.trust-item{display:flex;align-items:center;gap:9px}
+.trust-item b{font-size:19px;color:var(--cyan)}
+
+/* SECTION */
+.section{padding:85px 0}
+.section-heading{
+  max-width:680px;
+  text-align:center;
+  margin:0 auto 42px;
+}
+.section-kicker{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+.section-heading h2{
+  font-size:clamp(26px,3vw,37px);
+  margin:8px 0;
+  font-weight:900;
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+.feature{
+  position:relative;
+  overflow:hidden;
+  padding:25px 20px;
+  min-height:195px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(19,52,91,.8),rgba(5,20,40,.9));
+  transition:var(--transition);
+}
+.feature:after{
+  content:"";
+  position:absolute;
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:rgba(37,184,232,.08);
+  filter:blur(35px);
+  left:-40px;
+  bottom:-50px;
+}
+.feature:hover{
+  transform:translateY(-7px);
+  border-color:rgba(37,184,232,.45);
+  box-shadow:0 18px 45px #0004;
+}
+.feature-icon{
+  width:47px;
+  height:47px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#77DBFF;
+  font-size:22px;
+  border:1px solid rgba(37,184,232,.18);
+  background:rgba(37,184,232,.1);
+  margin-bottom:15px;
+}
+.feature h3{font-size:16px;margin:0 0 7px}
+.feature p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  margin:0;
+}
+
+/* BENEFITS */
+.benefits{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.benefit-panel{
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(145deg,#102D50,#081A31);
+  box-shadow:0 25px 70px #0004;
+}
+.benefit-panel h3{font-size:23px;margin:0 0 8px}
+.benefit-panel>p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 24px;
+}
+.benefit-list{display:grid;gap:18px}
+.benefit{display:flex;gap:13px;align-items:flex-start}
+.check{
+  flex:0 0 29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  color:#72D9FF;
+  border:1px solid rgba(37,184,232,.2);
+  background:rgba(37,184,232,.1);
+}
+.benefit strong{display:block;font-size:14px}
+.benefit small{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+.benefit-art{
+  min-height:340px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.art-card{
+  width:min(100%,390px);
+  padding:27px;
+  border-radius:24px;
+  border:1px solid rgba(37,184,232,.27);
+  background:linear-gradient(145deg,#12375F,#07182D);
+  box-shadow:0 25px 75px #0005;
+  transform:rotate(3deg);
+}
+.art-top{display:flex;justify-content:space-between;align-items:center}
+.art-brand{font-size:20px;font-weight:900;color:#75D9FF}
+.art-label{font-size:11px;color:var(--muted)}
+.art-number{
+  font-size:43px;
+  font-weight:900;
+  color:#E2F3FF;
+  margin-top:25px;
+  letter-spacing:2px;
+}
+.art-caption{font-size:12px;color:var(--muted)}
+.art-lines{display:grid;gap:12px;margin-top:28px}
+.art-line{height:9px;border-radius:20px;background:#1B416A}
+.art-line:nth-child(2){width:80%}
+.art-line:nth-child(3){width:62%}
+.art-chip{
+  position:absolute;
+  bottom:25px;
+  right:0;
+  padding:12px 17px;
+  border-radius:13px;
+  background:#0D2949;
+  border:1px solid rgba(37,184,232,.3);
+  color:#80DFFF;
+  font-size:12px;
+}
+
+/* DOWNLOAD */
+.download-section{padding:70px 0 90px}
+.download-box{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  padding:48px 45px;
+  border:1px solid rgba(37,184,232,.3);
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 10% 100%,rgba(30,105,190,.22),transparent 35%),
+    linear-gradient(110deg,#10365F,#091D37);
+}
+.download-box:after{
+  content:"⚖";
+  position:absolute;
+  left:35%;
+  top:-65px;
+  font-size:220px;
+  color:rgba(130,210,255,.035);
+  pointer-events:none;
+}
+.download-text{position:relative;z-index:1}
+.download-text h2{font-size:27px;margin:0 0 8px}
+.download-text p{color:var(--muted);font-size:14px;margin:0}
+.download-action{position:relative;z-index:1;flex-shrink:0}
+.download-note{font-size:11px;color:#9BB5D4;margin-top:12px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:28px 0;
+  color:#91A9C8;
+  font-size:12px;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.footer-brand{color:#72D9FF;font-weight:900}
+
+/* ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding-top:65px;
+    gap:25px;
+  }
+  .hero-desc{margin-inline:auto}
+  .hero-actions,.hero-meta{justify-content:center}
+  .preview{min-height:530px}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .benefits{gap:20px}
+}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 30px)}
+  header{height:70px}
+  .navlinks{display:none}
+  .brand{font-size:19px}
+  .brand-mark{width:40px;height:40px}
+  .hero{padding:55px 0 45px;min-height:auto}
+  h1{font-size:39px}
+  .hero-desc{font-size:14px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .hero-meta{gap:12px;font-size:11px}
+  .preview{min-height:490px}
+  .phone{transform:scale(.9) rotate(-4deg)}
+  @keyframes phoneFloat{
+    0%,100%{transform:scale(.9) translateY(0) rotate(-4deg)}
+    50%{transform:scale(.9) translateY(-9px) rotate(-3deg)}
+  }
+  .orbit{width:340px;height:340px}
+  .float-one{right:-3px;top:55px}
+  .float-two{left:-3px;bottom:30px}
+  .trust-inner{gap:17px 25px;font-size:11px}
+  .section{padding:65px 0}
+  .features{gap:10px}
+  .feature{padding:17px 13px;min-height:180px}
+  .feature h3{font-size:14px}
+  .feature p{font-size:11px}
+  .feature-icon{width:41px;height:41px;font-size:19px}
+  .benefits{grid-template-columns:1fr}
+  .benefit-art{min-height:290px;grid-row:1}
+  .benefit-panel{padding:23px 19px}
+  .download-box{
+    padding:30px 20px;
+    flex-direction:column;
+    text-align:center;
+  }
+  .download-text h2{font-size:23px}
+  .download-action,.download-action .btn{width:100%}
+  .footer-inner{justify-content:center;text-align:center}
+}
+@media(max-width:370px){
+  h1{font-size:34px}
+  .phone{transform:scale(.82) rotate(-4deg)}
+  @keyframes phoneFloat{
+    0%,100%{transform:scale(.82) translateY(0) rotate(-4deg)}
+    50%{transform:scale(.82) translateY(-9px) rotate(-3deg)}
+  }
+  .float-card{font-size:10px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home" aria-label="Fareed-office - الرئيسية">
+        <span class="brand-mark">⚖</span>
+        <span>Fareed-office</span>
+      </a>
+
+      <div class="navlinks">
+        <a href="#features">المميزات</a>
+        <a href="#about">عن التطبيق</a>
+        <a href="#benefits">لماذا Fareed-office؟</a>
+        <a href="#download">التحميل</a>
+      </div>
+
+      <a class="nav-cta" href="#download">حمّل التطبيق</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero" id="home">
+
+  <div class="hero-content reveal">
+    <div class="eyebrow">
+      <i></i>
+      إدارة قانونية أكثر ذكاءً وتنظيماً
+    </div>
+
+    <h1>
+      مكتبك القانوني<br>
+      <span>بين يديك.. أينما كنت</span>
+    </h1>
+
+    <p class="hero-desc">
+      مع تطبيق Fareed-office، اجمع القضايا والعملاء والجلسات والمستندات
+      في مكان واحد. نظّم تفاصيل مكتبك وتابع أعمالك بسهولة
+      من هاتفك، بواجهة عربية مصممة لتناسب احتياجات العمل القانوني.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="Fareed-office.apk" download>
+        <span>↓</span>
+        تحميل تطبيق Fareed-office
+      </a>
+
+      <a class="btn btn-secondary" href="#features">
+        اكتشف إمكانيات التطبيق
+        <span>←</span>
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <span><b>✓</b> تطبيق أندرويد</span>
+      <span><b>✓</b> واجهة عربية</span>
+      <span><b>✓</b> سهولة الاستخدام</span>
+    </div>
+  </div>
+
+  <div class="preview reveal" aria-label="معاينة توضيحية للتطبيق">
+    <div class="preview-glow"></div>
+    <div class="orbit"></div>
+
+    <div class="float-card float-one">
+      تنظيم أعمالك
+      <strong>في مكان واحد ✦</strong>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+
+      <div class="phone-head">
+        <span>9:41</span>
+        <span class="phone-logo">Fareed-office ⚖</span>
+        <span>● ●</span>
+      </div>
+
+      <div class="phone-welcome">مرحباً بك 👋</div>
+      <div class="phone-sub">إليك نظرة على مكتبك</div>
+
+      <div class="phone-stats">
+        <div class="phone-stat">
+          <strong>24</strong>
+          <small>القضايا</small>
+        </div>
+        <div class="phone-stat">
+          <strong>18</strong>
+          <small>العملاء</small>
+        </div>
+        <div class="phone-stat">
+          <strong>06</strong>
+          <small>الجلسات</small>
+        </div>
+        <div class="phone-stat">
+          <strong>12</strong>
+          <small>المستندات</small>
+        </div>
+      </div>
+
+      <div class="phone-title">المواعيد القادمة</div>
+
+      <div class="phone-task">
+        <span>جلسة قضية مدني</span>
+        <em>10:00 ص</em>
+      </div>
+
+      <div class="phone-task">
+        <span>مراجعة ملف عميل</span>
+        <em>12:30 م</em>
+      </div>
+
+      <div class="phone-title">متابعة المكتب</div>
+
+      <div class="phone-task">
+        <span>إشعارات جديدة</span>
+        <em>03</em>
+      </div>
+
+      <div class="phone-bottom">
+        <span>الرئيسية</span>
+        <span>القضايا</span>
+        <span>العملاء</span>
+        <span>المزيد</span>
+      </div>
+    </div>
+
+    <div class="float-card float-two">
+      Fareed-office
+      <strong>إدارة بثقة واحتراف</strong>
+    </div>
+  </div>
+
+</section>
+
+<div class="trust">
+  <div class="wrap trust-inner">
+    <div class="trust-item"><b>⚖</b> تنظيم القضايا</div>
+    <div class="trust-item"><b>▣</b> إدارة العملاء</div>
+    <div class="trust-item"><b>◷</b> متابعة الجلسات</div>
+    <div class="trust-item"><b>▤</b> حفظ المستندات</div>
+  </div>
+</div>
+
+<section class="section" id="features">
+  <div class="wrap">
+
+    <div class="section-heading reveal">
+      <span class="section-kicker">إمكانيات Fareed-office</span>
+      <h2>كل أدوات مكتبك <span class="blue">في مكان واحد</span></h2>
+      <p>
+        مجموعة من الأدوات التي تساعدك على تنظيم العمل اليومي
+        والوصول إلى بيانات مكتبك بسهولة.
+      </p>
+    </div>
+
+    <div class="features">
+
+      <article class="feature reveal">
+        <div class="feature-icon">⚖</div>
+        <h3>إدارة القضايا</h3>
+        <p>أضف القضايا وتابع بياناتها وتفاصيلها وملفاتها في مكان منظم.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">♙</div>
+        <h3>ملفات العملاء</h3>
+        <p>احتفظ ببيانات العملاء وسهّل الوصول إلى ملفاتهم عند الحاجة.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">▦</div>
+        <h3>الجلسات والمواعيد</h3>
+        <p>تابع مواعيد الجلسات وسجّل المواعيد والمهام القادمة.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">▤</div>
+        <h3>المستندات</h3>
+        <p>اربط مستندات القضايا بملفاتها واحتفظ بها بشكل منظم.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">♧</div>
+        <h3>الإشعارات</h3>
+        <p>تابع التنبيهات والإشعارات المتعلقة بأعمال المكتب.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">▥</div>
+        <h3>لوحة المكتب</h3>
+        <p>تابع ملخصاً منظماً لأهم بيانات المكتب من واجهة واحدة.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">◈</div>
+        <h3>واجهة العميل</h3>
+        <p>تجربة مخصصة تتيح للعميل متابعة المعلومات المتاحة له.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-icon">✧</div>
+        <h3>سهولة الاستخدام</h3>
+        <p>تصميم عربي واضح يساعدك على الوصول إلى الأدوات بسرعة.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap benefits">
+
+    <div class="benefit-panel reveal" id="benefits">
+      <span class="section-kicker">لماذا تختار Fareed-office؟</span>
+      <h3>نظام واحد.. لتنظيم تفاصيل عملك</h3>
+      <p>
+        صُمم Fareed-office ليجمع أهم أدوات إدارة المكتب القانوني
+        في تجربة استخدام واضحة وسهلة.
+      </p>
+
+      <div class="benefit-list">
+
+        <div class="benefit">
+          <span class="check">✓</span>
+          <div>
+            <strong>ترتيب أفضل للملفات</strong>
+            <small>اجمع بيانات القضايا والعملاء والمستندات.</small>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="check">✓</span>
+          <div>
+            <strong>متابعة أسهل للمواعيد</strong>
+            <small>احتفظ بمواعيد الجلسات والمهام في مكان واحد.</small>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="check">✓</span>
+          <div>
+            <strong>تجربة عربية واضحة</strong>
+            <small>واجهة مصممة باللغة العربية واتجاه الكتابة من اليمين لليسار.</small>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span class="check">✓</span>
+          <div>
+            <strong>الوصول من هاتفك</strong>
+            <small>تابع أعمالك من خلال تطبيق أندرويد.</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="benefit-art reveal">
+      <div class="art-card">
+        <div class="art-top">
+          <span class="art-brand">Fareed-office ⚖</span>
+          <span class="art-label">إدارة المكتب القانوني</span>
+        </div>
+        <div class="art-number">مكتب فريد</div>
+        <div class="art-caption">نظامك القانوني الذكي</div>
+        <div class="art-lines">
+          <div class="art-line"></div>
+          <div class="art-line"></div>
+          <div class="art-line"></div>
+        </div>
+      </div>
+      <div class="art-chip">تنظيم • متابعة • احتراف</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="download-section" id="download">
+  <div class="wrap">
+
+    <div class="download-box reveal">
+
+      <div class="download-text">
+        <span class="section-kicker">ابدأ الآن</span>
+        <h2>اجعل إدارة مكتبك أكثر سهولة مع Fareed-office</h2>
+        <p>حمّل التطبيق على هاتفك وابدأ في تنظيم أعمالك القانونية.</p>
+      </div>
+
+      <div class="download-action">
+        <a class="btn btn-primary" href="Fareed-office.apk" download>
+          <span>↓</span>
+          تحميل تطبيق Fareed-office APK
+        </a>
+        <div class="download-note">متاح لأجهزة Android</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> <span class="footer-brand">Fareed-office</span> – جميع الحقوق محفوظة</span>
+    <span>مكتب المحامي فريد حسام عبدالهادي</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+});
+</script>
+
+
+<style>
+/* منع تحديد ونسخ النص */
+* {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+
+/* السماح بالكتابة في الحقول */
+input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+}
+</style>
+
+<script>
+// منع القائمة بزر الفأرة الأيمن
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+
+// منع النسخ والقص
+document.addEventListener('copy', function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener('cut', function(e) {
+    e.preventDefault();
+});
+
+// منع اختصارات النسخ والقص
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) &&
+        ['c', 'x'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+    }
+});
+</script>
+
+
+</body>
+</html>
